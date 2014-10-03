@@ -2,14 +2,16 @@
 
 ## Release
 
-You need github & PyPI update access
+You need Github & PyPI update access
 
     #Update version
     vi lib/version.py
     #Upload to PyPI
     python setup.py sdist upload
+    #Select tag name
+    export RELEASETAG=v3.0.0a3 #This works for bash. Tweak to taste.
     #Tag release
-    git tag -a v3.0.0a3 -m "Release of version 3.0.0a3" #Use actual version number
+    git tag -am "Release of version $RELEASETAG" #Must be double, not single quotes
     #Push the tag to Github
-    git push origin v3.0.0a3
+    git push origin $RELEASETAG
 
