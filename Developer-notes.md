@@ -15,7 +15,7 @@ You need Github & PyPI update access.
     #Select tag name
     export RELEASETAG=v3.0.0a3 #This works for bash. Tweak to taste.
     #Tag release
-    git tag -am "Release of version $RELEASETAG" #Must be double, not single quotes
+    git tag -am "Release of version $RELEASETAG" $RELEASETAG #Must be double, not single quotes
     #Push the tag to Github
     git push origin $RELEASETAG
     #Hmm how about git push --tags origin master ?
