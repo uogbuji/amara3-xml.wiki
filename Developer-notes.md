@@ -20,19 +20,22 @@ You need Github & PyPI update access.
     git push origin $RELEASETAG
     #Hmm how about git push --tags origin master ?
 
-Assumes you've set up `index-servers` in [https://docs.python.org/2/distutils/packageindex.html#pypirc](`~/.pypirc`) akin to:
+Assumes you've set up `index-servers` in [`~/.pypirc`](https://docs.python.org/2/distutils/packageindex.html#pypirc) akin to:
 
-    [distutils] # this tells distutils what package indexes you can push to
+    # Tells distutils what package indexes you can push to
+    [distutils] 
     index-servers =
-        pypi # the live PyPI
-        pypitest # test PyPI
+        pypi
+        pypitest
 
-    [pypi] # authentication details for live PyPI
+    # authentication details for live PyPI
+    [pypi]
     repository: https://pypi.python.org/pypi
     username: {{your_username}}
     password: {{your_password}}
 
-    [pypitest] # authentication details for test PyPI
+    # authentication details for test PyPI
+    [pypitest]
     repository: https://testpypi.python.org/pypi
     username: {{your_username}}
     password: {{your_password}}
