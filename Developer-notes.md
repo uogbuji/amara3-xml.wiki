@@ -6,8 +6,6 @@ You need Github & PyPI update access.
 
     #Update README.md
     vi README.md
-    #Update version
-    vi lib/version.py
     #Upload to PyPI Test then check the package page at https://testpypi.python.org/pypi/amara3-xml
     python setup.py  sdist upload -r pypitest
     #Upload to PyPI
@@ -19,6 +17,8 @@ You need Github & PyPI update access.
     #Push the tag to Github
     git push origin $RELEASETAG
     #Hmm how about git push --tags origin master ?
+    #Bump version for next release
+    vi lib/version.py
 
 Assumes you've set up `index-servers` in [`~/.pypirc`](https://docs.python.org/2/distutils/packageindex.html#pypirc) akin to:
 
