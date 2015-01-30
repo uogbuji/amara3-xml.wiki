@@ -1,26 +1,18 @@
 # Amara3-xml developer notes
 
-## Release
+## Preparation
 
 You need Github & PyPI update access.
 
-    #Update README.md
-    vi README.md
-    #Upload to PyPI Test then check the package page at https://testpypi.python.org/pypi/amara3-xml
-    python setup.py  sdist upload -r pypitest
-    #Upload to PyPI
-    python setup.py sdist upload -r pypi
-    #Select tag name
-    export RELEASETAG=v3.0.0a3 #This works for bash. Tweak to taste.
-    #Tag release
-    git tag -am "Release of version $RELEASETAG" $RELEASETAG #Must be double, not single quotes
-    #Push the tag to Github
-    git push origin $RELEASETAG
-    #Hmm how about git push --tags origin master ?
-    #Bump version for next release
-    vi lib/version.py
+You should also have pypandoc installed, if possible. On Debian-ish systems:
 
-Assumes you've set up `index-servers` in [`~/.pypirc`](https://docs.python.org/2/distutils/packageindex.html#pypirc) akin to:
+    sudo apt-get install pandoc
+    #pandoc is Python 2.x only, so switch to a py2 VM, then:
+    pip install pypandoc
+
+Actually at present, until pandoc supports Python 3 we have to generate an RST README by hand and then paste it into setup.py, as discussed below.
+
+You also need to have set up `index-servers` in [`~/.pypirc`](https://docs.python.org/2/distutils/packageindex.html#pypirc) akin to:
 
     # Tells distutils what package indexes you can push to
     [distutils] 
@@ -39,3 +31,27 @@ Assumes you've set up `index-servers` in [`~/.pypirc`](https://docs.python.org/2
     repository: https://testpypi.python.org/pypi
     username: {{your_username}}
     password: {{your_password}}
+
+## Release
+
+    #Update README.md
+    vi README.md
+    #Generate RST from MD
+    pandoc -t rst README.md > /tmp/README.rst 
+    #Next copy the contents of /tmp/README.rst into the LONGDESC constant in setup.py
+    #Upload to PyPI Test
+    python setup.py sdist upload -r pypitest
+
+Now check the [updated package page](https://testpypi.python.org/pypi/amara3-xml). For example if you're seeing raw RST description rather than HTML, it might be a [link whitelist issue](http://stackoverflow.com/questions/16367770/my-rst-readme-is-not-formatted-on-pypi-python-org).  Once it looks all good, proceed to the real release.
+
+    #Upload to PyPI
+    python setup.py sdist upload -r pypi
+    #Select tag name, update according to released version
+    export RELEASETAG=v3.0.0a5 #This works for bash. Tweak to taste.
+    #Tag release
+    git tag -am "Release of version $RELEASETAG" $RELEASETAG #Must be double, not single quotes
+    #Push the tag to Github
+    git push origin $RELEASETAG
+    #Hmm how about git push --tags origin master ?
+    #Bump version for next release
+    vi lib/version.py
