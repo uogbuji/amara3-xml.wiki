@@ -24,22 +24,30 @@ Actually at present, until pandoc supports Python 3 we have to generate an RST R
 
 Now check the [updated package page](https://testpypi.python.org/pypi/amara3-xml). For example if you're seeing raw RST description rather than HTML, it might be a [link whitelist issue](http://stackoverflow.com/questions/16367770/my-rst-readme-is-not-formatted-on-pypi-python-org).  Once it looks all good, proceed to the real release.
 
+First issue a pull request on GitHub to merge develop branch to master, then:
+
+    #Switch to master
+    git checkout master
+
     #Upload to PyPI
     python setup.py sdist upload -r pypi
     #Select tag name, update according to released version
-    export RELEASETAG=v3.0.0a5 #This works for bash. Tweak to taste.
     #Tag release
     git tag -a $RELEASETAG -m "Release of version $RELEASETAG" #Must be double, not single quotes
     #Push the tag to Github
     git push origin $RELEASETAG
     #Hmm how about git push --tags origin master ?
-    #Bump version for next release
-    vi lib/version.py
 
 Note: if you make a mistake tagging you can undo it using:
 
     git tag -d $RELEASETAG
     git push origin ":refs/tags/$RELEASETAG"
+
+Finally switch back to develop branch
+
+    git checkout develop
+    #Bump version for next release
+    vi lib/version.py
 
 Assumes you've set up `index-servers` in [`~/.pypirc`](https://docs.python.org/2/distutils/packageindex.html#pypirc) akin to:
 
