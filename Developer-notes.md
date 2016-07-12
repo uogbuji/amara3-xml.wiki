@@ -33,6 +33,7 @@ First issue a pull request on GitHub to merge develop branch to master, then:
     python setup.py sdist upload -r pypi
     #Select tag name, update according to released version
     #Tag release
+    export RELEASETAG=v3.0.0b1
     git tag -a $RELEASETAG -m "Release of version $RELEASETAG" #Must be double, not single quotes
     #Push the tag to Github
     git push origin $RELEASETAG
