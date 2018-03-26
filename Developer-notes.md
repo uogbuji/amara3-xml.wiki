@@ -25,34 +25,37 @@ Actually at present, until pandoc supports Python 3 we have to generate an RST R
 
 Now check the [updated package page](https://testpypi.python.org/pypi/amara3-xml). For example if you're seeing raw RST description rather than HTML, it might be a [link whitelist issue](http://stackoverflow.com/questions/16367770/my-rst-readme-is-not-formatted-on-pypi-python-org).  Once it looks all good, proceed to the real release.
 
-First issue a pull request on GitHub to merge develop branch to master, then:
+First issue a pull request on GitHub to merge develop branch to master. You can do this by 
+
+* Make sure you're on Branch: master, then "New pull request"
+ * You might be able to just use one of the sample PR links provided
+ * Change the head fork to compare:develop
+* Click "Create pull request", fill the form & address any conflicts
+* Click "Merge pull request" then "Confirm merge"
+* Do not delete the develop branch
+
+Then back on cmdline:
 
     #Switch to master
     git checkout master
+    git pull
 
     #Upload to PyPI
     python setup.py sdist #Then check the contents of dist folder
     twine upload dist/*
-    #Select tag name, update according to released version
-    #Tag release
-    export RELEASETAG=v3.0.0b1
-    git tag -a $RELEASETAG -m "Release of version $RELEASETAG" #Must be double, not single quotes
-    #Push the tag to Github
-    git push origin $RELEASETAG
-    #Hmm how about git push --tags origin master ?
 
-Note: if you make a mistake tagging you can undo it using:
-
-    git tag -d $RELEASETAG
-    git push origin ":refs/tags/$RELEASETAG"
+Use [GitHub to prepare a release](https://github.com/uogbuji/amara3-xml/releases/)
 
 Finally switch back to develop branch
 
     git checkout develop
     #Bump version for next release
     vi lib/version.py
+    git commit -am "Bump version"
 
-Assumes you use [testpypi](https://wiki.python.org/moin/TestPyPI) and so have set up `index-servers` in [`~/.pypirc`](https://packaging.python.org/tutorials/distributing-packages/#uploading-your-project-to-pypi)
+## One-time step per developer: Preparation for pushing to PyPI
+
+Also use [testpypi](https://wiki.python.org/moin/TestPyPI) and so have set up `index-servers` in [`~/.pypirc`](https://packaging.python.org/tutorials/distributing-packages/#uploading-your-project-to-pypi)
 
     [distutils]
     index-servers=
@@ -67,3 +70,19 @@ Assumes you use [testpypi](https://wiki.python.org/moin/TestPyPI) and so have se
     repository = https://testpypi.python.org/pypi
     username = <your user name goes here>
     password = <your test password goes here>
+
+## Obsolete release tagging steps
+
+    #Select tag name, update according to released version
+    #Tag release
+    export RELEASETAG=v3.0.0b5
+    git tag -a $RELEASETAG -m "Release of version $RELEASETAG" #Must be double, not single quotes
+    #Push the tag to Github
+    git push origin $RELEASETAG
+    #Hmm how about git push --tags origin master ?
+
+Note: if you make a mistake tagging you can undo it using:
+
+    git tag -d $RELEASETAG
+    git push origin ":refs/tags/$RELEASETAG"
+
