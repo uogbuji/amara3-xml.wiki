@@ -55,7 +55,11 @@ Finally switch back to develop branch
 
 ## One-time step per developer: Preparation for pushing to PyPI
 
-Also use [testpypi](https://wiki.python.org/moin/TestPyPI) and so have set up `index-servers` in [`~/.pypirc`](https://packaging.python.org/tutorials/distributing-packages/#uploading-your-project-to-pypi)
+You'll need twine:
+
+    pip install twine
+
+For use of [testpypi](https://wiki.python.org/moin/TestPyPI) have a set up of `index-servers` in [`~/.pypirc`](https://packaging.python.org/tutorials/distributing-packages/#uploading-your-project-to-pypi)
 
     [distutils]
     index-servers=
