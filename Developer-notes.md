@@ -4,26 +4,7 @@
 
 You need Github & PyPI update access.
 
-You should also have pypandoc installed, if possible. On Debian-ish systems:
-
-    sudo apt-get install pandoc
-    #pandoc is Python 2.x only, so switch to a py2 VM, then:
-    pip install pypandoc
-
-Actually at present, until pandoc supports Python 3 we have to generate an RST README by hand and then paste it into setup.py, as discussed below.
-
 ## Release
-
-    #Update README.md
-    vi README.md
-    #Generate RST from MD
-    pandoc -t rst README.md > /tmp/README.rst 
-    #Next copy the contents of /tmp/README.rst into the LONGDESC constant in setup.py
-    #Upload to PyPI Test
-    python setup.py sdist #Then check the contents of dist folder
-    twine upload dist/* -r testpypi
-
-Now check the [updated package page](https://testpypi.python.org/pypi/amara3-xml). For example if you're seeing raw RST description rather than HTML, it might be a [link whitelist issue](http://stackoverflow.com/questions/16367770/my-rst-readme-is-not-formatted-on-pypi-python-org).  Once it looks all good, proceed to the real release.
 
 First issue a pull request on GitHub to merge develop branch to master. You can do this by 
 
@@ -34,24 +15,24 @@ First issue a pull request on GitHub to merge develop branch to master. You can 
 * Click "Merge pull request" then "Confirm merge"
 * Do not delete the develop branch
 
-Then back on cmdline:
+Then on cmdline:
 
-    #Switch to master
-    git checkout master
-    git pull
+    vi README.md    #Update as needed
 
     #Upload to PyPI
     python setup.py sdist #Then check the contents of dist folder
     twine upload dist/*
 
-Use [GitHub to prepare a release](https://github.com/uogbuji/amara3-xml/releases/)
+Note: You can test using `twine upload --repository-url https://test.pypi.org/legacy/ dist/*`
 
-Finally switch back to develop branch
+[Create release online](https://github.com/uogbuji/amara3-xml/releases). Use the broad principles of [keepachangelog.com](https://keepachangelog.com/).
 
-    git checkout develop
-    #Bump version for next release
+Bump version for next release. On cmdline:
+
+    git pull
     vi lib/version.py
     git commit -am "Bump version"
+    git push
 
 ## One-time step per developer: Preparation for pushing to PyPI
 
