@@ -30,7 +30,7 @@ Note: You can test using `twine upload --repository-url https://test.pypi.org/le
 Bump version for next release. On cmdline:
 
     git pull
-    vi lib/version.py
+    vi pylib/version.py
     git commit -am "Bump version"
     git push
 
