@@ -13,7 +13,7 @@ First issue a pull request on GitHub to merge develop branch to master. You can 
  * Change the head fork to compare:develop
 * Click "Create pull request", fill the form & address any conflicts
 * Click "Merge pull request" then "Confirm merge"
-* Do not delete the develop branch
+* **Do not delete the develop branch**
 
 Then on cmdline:
 
@@ -29,8 +29,9 @@ Note: You can test using `twine upload --repository-url https://test.pypi.org/le
 
 Bump version for next release. On cmdline:
 
+    git checkout develop
     git pull
-    vi pylib/version.py
+    vi pylib/uxml/version.py
     git commit -am "Bump version"
     git push
 
@@ -40,7 +41,7 @@ You'll need twine:
 
     pip install twine
 
-For use of [testpypi](https://wiki.python.org/moin/TestPyPI) have a set up of `index-servers` in [`~/.pypirc`](https://packaging.python.org/tutorials/distributing-packages/#uploading-your-project-to-pypi)
+You'll also need to set up your [`~/.pypirc`](https://packaging.python.org/tutorials/distributing-packages/#uploading-your-project-to-pypi):
 
     [distutils]
     index-servers=
@@ -50,6 +51,8 @@ For use of [testpypi](https://wiki.python.org/moin/TestPyPI) have a set up of `i
     [pypi]
     username = <your user name goes here>
     password = <your live password optionally goes here>
+
+To use [testpypi](https://wiki.python.org/moin/TestPyPI) you'll want to add another stanza:
 
     [testpypi]
     repository = https://testpypi.python.org/pypi
